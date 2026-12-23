@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#161616">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>أنجع المسالك لفهارس أوضح المسالك</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --ink: #161616;
+    --muted: #5a5a5a;
+    --border: #dcd8cf;
+    --hover: #f2f0ea;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Noto Naskh Arabic', 'Traditional Arabic', 'Amiri', Georgia, serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+    font-size: 16px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 18px 60px; }
+  header { border-bottom: 2px solid var(--ink); padding-bottom: 18px; margin-bottom: 22px; }
+  h1 { margin: 0 0 6px; font-size: clamp(1.55rem, 3.2vw, 2.15rem); font-weight: 700; }
+  .subtitle { margin: 0 0 12px; color: var(--muted); font-size: 0.98rem; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .vol-badges { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.85rem; }
+  .badge { padding: 2px 10px; border: 1px solid var(--border); background: var(--surface); border-radius: 3px; }
+  .badge.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .downloads { display: flex; flex-wrap: wrap; gap: 8px; }
+  .dl-btn {
+    font-family: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--ink);
+    padding: 4px 12px;
+    font-size: 0.88rem;
+    border-radius: 3px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .dl-btn:hover { background: var(--ink); color: #fff; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  #searchInput {
+    flex: 1 1 280px;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 1rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 3px;
+  }
+  #searchInput:focus { outline: 1.5px solid var(--ink); border-color: var(--ink); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+  .tab {
+    font-family: inherit;
+    font-size: 0.92rem;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    border-radius: 3px;
+  }
+  .tab:hover { background: var(--hover); }
+  .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .count-bar { font-size: 0.9rem; color: var(--muted); margin-bottom: 10px; }
+  .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
+  th { background: #f4f2ec; font-weight: 700; white-space: nowrap; }
+  tr:hover td { background: var(--hover); }
+  .pg { font-family: system-ui, -apple-system, sans-serif; font-size: 0.88rem; white-space: nowrap; color: #222; }
+  footer { margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.86rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  @media print {
+    body { background: #fff; font-size: 10.5pt; }
+    .controls, .tabs, .downloads, footer { display: none !important; }
+    .table-wrap { border: none; }
+    th, td { border: 0.6pt solid #444; padding: 4px 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>أنجع المسالك لفهارس أوضح المسالك</h1>
+    <p class="subtitle">فهارس علمية لكتاب «أوضح المسالك إلى ألفية ابن مالك» لابن هشام الأنصاري، ومعه «عدة السالك» لمحمد محيي الدين عبد الحميد — طبعة دار الفكر (4 مجلدات).</p>
+    <div class="meta-row">
+      <div class="vol-badges">
+        <span class="badge active">الجزء 1 (ص 1–381)</span>
+        <span class="badge">الجزء 2 (قريبًا)</span>
+        <span class="badge">الجزء 3 (قريبًا)</span>
+        <span class="badge">الجزء 4 (قريبًا)</span>
+      </div>
+      <div class="downloads">
+        <button class="dl-btn" id="btnPrintAll">طباعة / حفظ PDF</button>
+        <button class="dl-btn" id="btnMd">تحميل Markdown</button>
+        <button class="dl-btn" id="btnTxt">تحميل TXT</button>
+        <a class="dl-btn" href="https://github.com/ALWAQAD-afk/anja-almasalik-fihris" target="_blank" rel="noopener">مستودع GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <input id="searchInput" type="search" placeholder="ابحث في الفهرس الحالي (سورة، شاعر، نحوي، قبيلة، باب، رقم صفحة...)" autocomplete="off">
+  </div>
+
+  <nav class="tabs" id="tabs"></nav>
+  <div class="count-bar" id="countBar">جارٍ تحميل الفهارس...</div>
+  <div class="table-wrap" id="tableWrap"></div>
+
+  <footer>
+    <span>أنجع المسالك لفهارس أوضح المسالك — مشروع فهرسة مفتوح</span>
+    <span>الإصدار الأول: الجزء الأول كاملًا (10 فهارس علمية)</span>
+  </footer>
+</div>
+
+<script>
+let DATA = null;
+const TABS = [
+  { id: "topics", label: "1. الموضوعات", cols: ["الرتبة", "الموضوع", "ص"], rows: d => d.topics.map(x => [x[1], x[2], x[0]]) },
+  { id: "quran", label: "2. الآيات القرآنية", cols: ["السورة", "الآية", "الصفحات (ج1)"], rows: d => d.quran.map(x => [x[0], x[1], x[2].join("، ")]) },
+  { id: "qiraat", label: "2م. القراءات", cols: ["ص", "الموضع"], rows: d => d.qiraat },
+  { id: "hadiths", label: "3. الأحاديث والآثار", cols: ["ص", "الموضع"], rows: d => d.hadiths },
+  { id: "shawahid", label: "4. الشواهد الشعرية", cols: ["الرقم", "ص", "البحر", "الشاعر", "موضع الشاهد"], rows: d => d.shawahid },
+  { id: "proverbs", label: "5. الأمثال والأقوال", cols: ["ص", "المثل أو القول"], rows: d => d.proverbs },
+  { id: "grammarians", label: "6. النحاة والمدارس", cols: ["العالم / المدرسة", "التكرار", "الصفحات (ج1)"], rows: d => d.grammarians.map(x => [x[0], x[1], x[2].join("، ")]) },
+  { id: "tribes", label: "7. القبائل واللغات", cols: ["القبيلة / اللهجة", "التكرار", "الصفحات (ج1)"], rows: d => d.tribes.map(x => [x[0], x[1], x[2].join("، ")]) },
+  { id: "darair", label: "8. الضرائر والشواذ", cols: ["ص", "التصنيف", "الموضع"], rows: d => d.darair },
+  { id: "istidrakat", label: "9. الاستدراكات", cols: ["ص", "الجهة", "الموضع"], rows: d => d.istidrakat },
+  { id: "books", label: "10. الكتب والمصادر", cols: ["الكتاب / المصدر", "التكرار", "الصفحات (ج1)"], rows: d => d.books.map(x => [x[0], x[1], x[2].join("، ")]) },
+];
+
+let currentTab = "topics";
+const tabsEl = document.getElementById("tabs");
+const countEl = document.getElementById("countBar");
+const wrapEl = document.getElementById("tableWrap");
+const searchEl = document.getElementById("searchInput");
+
+function norm(s) {
+  return String(s).replace(/[\u064B-\u065F\u0670]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").toLowerCase();
+}
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+function renderTabs() {
+  tabsEl.innerHTML = TABS.map(t => {
+    const n = t.rows(DATA).length;
+    return `<button class="tab ${t.id === currentTab ? 'active' : ''}" data-id="${t.id}">${t.label} (${n})</button>`;
+  }).join("");
+  tabsEl.querySelectorAll(".tab").forEach(btn => {
+    btn.addEventListener("click", () => { currentTab = btn.dataset.id; renderTabs(); renderTable(); });
+  });
+}
+
+function renderTable() {
+  const tab = TABS.find(t => t.id === currentTab);
+  const allRows = tab.rows(DATA);
+  const q = norm(searchEl.value.trim());
+  const filtered = q ? allRows.filter(r => norm(r.join(" ")).includes(q)) : allRows;
+  countEl.textContent = `عرض ${filtered.length} من أصل ${allRows.length} مدخلًا في «${tab.label}»`;
+  if (!filtered.length) {
+    wrapEl.innerHTML = `<div style="padding:24px;text-align:center;color:#666;">لا توجد نتائج مطابقة للبحث.</div>`;
+    return;
+  }
+  const thead = `<thead><tr>${tab.cols.map(c => `<th>${c}</th>`).join("")}</tr></thead>`;
+  const tbody = `<tbody>${filtered.map(r => `<tr>${r.map((cell, idx) => {
+    const isNum = ["ص","الرقم","الآية","التكرار"].includes(tab.cols[idx]);
+    return `<td class="${isNum ? 'pg' : ''}">${esc(cell)}</td>`;
+  }).join("")}</tr>`).join("")}</tbody>`;
+  wrapEl.innerHTML = `<table>${thead}${tbody}</table>`;
+}
+
+function downloadFile(filename, content, mime) {
+  const blob = new Blob([content], { type: mime + ";charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function buildMarkdown() {
+  const out = ["# أنجع المسالك لفهارس أوضح المسالك\n", "**النطاق:** الجزء الأول (ص 1–381) — طبعة دار الفكر.\n"];
+  for (const t of TABS) {
+    const rows = t.rows(DATA);
+    out.push(`## ${t.label} (${rows.length})\n`);
+    out.push("| " + t.cols.join(" | ") + " |");
+    out.push("| " + t.cols.map(() => "---").join(" | ") + " |");
+    for (const r of rows) out.push("| " + r.map(c => String(c).replace(/\|/g, " ")).join(" | ") + " |");
+    out.push("");
+  }
+  return out.join("\n");
+}
+
+function buildText() {
+  const out = ["=".repeat(70), "أنجع المسالك لفهارس أوضح المسالك — الجزء الأول (ص 1–381)", "=".repeat(70), ""];
+  for (const t of TABS) {
+    const rows = t.rows(DATA);
+    out.push("-".repeat(70), `${t.label} (${rows.length})`, "-".repeat(70));
+    for (const r of rows) out.push(r.join(" | "));
+    out.push("");
+  }
+  return out.join("\n");
+}
+
+function printAll() {
+  const w = window.open("", "_blank");
+  let sections = "";
+  for (const t of TABS) {
+    const rows = t.rows(DATA);
+    const th = t.cols.map(c => `<th>${esc(c)}</th>`).join("");
+    const tb = rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+    sections += `<h2>${esc(t.label)} (${rows.length})</h2><table><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table>`;
+  }
+  w.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>أنجع المسالك — نسخة الطباعة</title><style>body{font-family:'Noto Naskh Arabic',serif;color:#000;background:#fff;font-size:10.5pt;line-height:1.6;margin:16mm;}h1{text-align:center;font-size:20pt;margin-bottom:4px;}h2{font-size:13pt;border-bottom:1.5px solid #000;padding-bottom:3px;margin:18px 0 8px;page-break-after:avoid;}table{width:100%;border-collapse:collapse;font-size:9.5pt;margin-bottom:12px;}thead{display:table-header-group;}tr{page-break-inside:avoid;}th,td{border:0.6pt solid #444;padding:4px 6px;text-align:right;vertical-align:top;}th{background:#f2f2f2;}</style></head><body><h1>أنجع المسالك لفهارس أوضح المسالك</h1><p style="text-align:center;">الجزء الأول (ص 1–381) — طبعة دار الفكر</p>${sections}</body></html>`);
+  w.document.close();
+  setTimeout(() => w.print(), 300);
+}
+
+Promise.all([
+  fetch("./data/v1/topics.json").then(r => r.json()),
+  fetch("./data/v1/quran.json").then(r => r.json()),
+  fetch("./data/v1/entities.json").then(r => r.json()),
+  fetch("./data/v1/misc.json").then(r => r.json()),
+  fetch("./data/v1/shawahid_a.json").then(r => r.json()),
+  fetch("./data/v1/shawahid_b.json").then(r => r.json()),
+]).then(([topics, quran, entities, misc, shA, shB]) => {
+  DATA = {
+    topics,
+    quran,
+    grammarians: entities.grammarians,
+    tribes: entities.tribes,
+    books: entities.books,
+    qiraat: misc.qiraat,
+    hadiths: misc.hadiths,
+    proverbs: misc.proverbs,
+    darair: misc.darair,
+    istidrakat: misc.istidrakat,
+    shawahid: [...shA, ...shB],
+  };
+  renderTabs();
+  renderTable();
+  searchEl.addEventListener("input", renderTable);
+  document.getElementById("btnMd").addEventListener("click", () => downloadFile("anja_almasalik_v1.md", buildMarkdown(), "text/markdown"));
+  document.getElementById("btnTxt").addEventListener("click", () => downloadFile("anja_almasalik_v1.txt", buildText(), "text/plain"));
+  document.getElementById("btnPrintAll").addEventListener("click", printAll);
+}).catch(err => {
+  countEl.textContent = "تعذر تحميل ملفات البيانات: " + err.message;
+});
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
